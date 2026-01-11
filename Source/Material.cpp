@@ -11,32 +11,50 @@ Material::~Material()
 {
 }
 
-void Material::load(const tinygltf::Model& model, const tinygltf::PbrMetallicRoughness& material, const char* basePath)
+void Material::load(const tinygltf::Model& model, const tinygltf::Material& material, Type type, const char* basePath)
 {
-    colour = Vector4(float(material.baseColorFactor[0]),
-                     float(material.baseColorFactor[1]),
-                     float(material.baseColorFactor[2]),
-                     float(material.baseColorFactor[3]));
-	data.baseColour = colour;
+	materialType = type;
+
+    BOOL hasColorTexture = FALSE;
+
+    Vector4 color = Vector4(float(material.pbrMetallicRoughness.baseColorFactor[0]),
+                             float(material.pbrMetallicRoughness.baseColorFactor[1]),
+                             float(material.pbrMetallicRoughness.baseColorFactor[2]),
+                             float(material.pbrMetallicRoughness.baseColorFactor[3]));
+    
 
 	// Load base color texture if present
-    if (material.baseColorTexture.index >= 0)
+    if (material.pbrMetallicRoughness.baseColorTexture.index >= 0)
     {
-        const tinygltf::Texture& texture = model.textures[material.baseColorTexture.index];
+        const tinygltf::Texture& texture = model.textures[material.pbrMetallicRoughness.baseColorTexture.index];
         const tinygltf::Image& image = model.images[texture.source];
         if (!image.uri.empty())
         {
-            colourTex = app->getResources()->createTextureFromFile(std::string(basePath) + image.uri);
-			data.hasColourTexture = TRUE;
+            colorTex = app->getResources()->createTextureFromFile(std::string(basePath) + image.uri);
+            hasColorTexture = TRUE;
         }
     }
+
+    if (materialType == BASIC)
+    {
+        data.basic.baseColor = color;
+        data.basic.hasColorTexture = hasColorTexture;
+    }
+	if (materialType == PHONG)
+	{
+        data.phong.diffuseColor = color;
+		data.phong.Kd = 1.0f;
+		data.phong.Ks = 0.5f;
+		data.phong.shininess = 32.0f;
+		data.phong.hasDiffuseTex = hasColorTexture;
+	}
 
     ModuleShaderDescriptors* descriptors = app->getShaderDescriptors();
     UINT textureTableDesc = descriptors->allocTable();
 	textureGPUHandle = descriptors->getGPUDescriptorHandle(textureTableDesc, 0);
-	if (colourTex)
+	if (colorTex)
 	{
-		descriptors->createTextureSRV(textureTableDesc, colourTex.Get(), 0);
+		descriptors->createTextureSRV(textureTableDesc, colorTex.Get(), 0);
 	}
     else
     {

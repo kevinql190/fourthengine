@@ -18,6 +18,7 @@ public:
 
 	void focusOnPosition(const Vector3& position, const Vector3& scale);
 
+	Vector3 GetPosition() const { return camPos; }
 	const Matrix& GetViewMatrix() const { return view; }
 	const Matrix& GetProjectionMatrix() const { return proj; }
 

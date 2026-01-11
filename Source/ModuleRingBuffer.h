@@ -8,7 +8,7 @@ public:
 	~ModuleRingBuffer();
 	bool init() override;
 	void preRender() override;
-	D3D12_GPU_VIRTUAL_ADDRESS allocBuffer(uint32_t size, uint32_t frameIndex, void** cpuWritePtr);
+	D3D12_GPU_VIRTUAL_ADDRESS allocBuffer(const void* data);
 
 private:
 	ComPtr<ID3D12Resource> uploadBuffer;

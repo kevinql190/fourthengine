@@ -6,6 +6,7 @@
 #include "ModuleCamera.h"
 #include "ModuleSamplers.h"
 #include "ModuleShaderDescriptors.h"
+#include "ModuleRingBuffer.h"
 
 #include <array>
 #include <vector>
@@ -34,6 +35,7 @@ public:
 	ModuleCamera*               getCamera() const { return camera; }
 	ModuleSamplers*             getSamplers() const { return samplers; }
 	ModuleShaderDescriptors*    getShaderDescriptors() const { return shaderDescriptors; }
+	ModuleRingBuffer*           getRingBuffer() const { return ringBuffer; }
     
     float                       getFPS() const { return 1000.0f * float(MAX_FPS_TICKS) / tickSum; }
     float                       getAvgElapsedMs() const { return tickSum / float(MAX_FPS_TICKS); }
@@ -53,6 +55,7 @@ private:
 	ModuleCamera* camera = nullptr;
 	ModuleSamplers* samplers = nullptr;
 	ModuleShaderDescriptors* shaderDescriptors = nullptr;
+	ModuleRingBuffer* ringBuffer = nullptr;
 
     uint64_t  lastMilis = 0;
     TickList  tickList;

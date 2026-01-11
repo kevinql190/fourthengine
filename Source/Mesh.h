@@ -10,6 +10,7 @@ public:
     {
         Vector3 position;
         Vector2 texCoord0;
+		Vector3 normal;
     };
 
 	Mesh();

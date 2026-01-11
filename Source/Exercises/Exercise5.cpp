@@ -102,7 +102,6 @@ void Exercise5::render()
 
 		// Get material and set material constant buffer and texture SRV
 		Material* material = model.getMaterials()[mesh->getMaterialIndex()];
-		MaterialData matData = material->getData();
 
 		commandList->SetGraphicsRootConstantBufferView(1, materialBuffers[mesh->getMaterialIndex()]->GetGPUVirtualAddress());
 		commandList->SetGraphicsRootDescriptorTable(2, material->getTextureGPUHandle());
@@ -285,7 +284,7 @@ void Exercise5::imGuiCommands()
 
 bool Exercise5::loadModel()
 {
-	bool ok = model.loadFromFile("Assets/Models/Duck/duck.gltf", "Assets/Models/Duck/");
+	bool ok = model.loadFromFile("Assets/Models/Duck/duck.gltf", "Assets/Models/Duck/", Material::BASIC);
 	//bool ok = model.loadFromFile("Assets/Models/BoxTextured/BoxTextured.gltf", "Assets/Models/BoxTextured/");
 	//bool ok = model.loadFromFile("Assets/Models/BoxInterleaved/BoxInterleaved.gltf", "Assets/Models/BoxInterleaved/");
 
@@ -296,9 +295,9 @@ bool Exercise5::loadModel()
 	for (int i = 0; i < materials.size(); ++i)
 	{
 		Material* mat = materials[i];
-		MaterialData matData = mat->getData();
+		BasicMaterialData matData = mat->getBasicMaterial();
 
-		materialBuffers.push_back(resources->createDefaultBuffer(&matData, alignUp(sizeof(MaterialData), D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT)));
+		materialBuffers.push_back(resources->createDefaultBuffer(&matData, alignUp(sizeof(BasicMaterialData), D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT)));
 	}
 
 	return ok;

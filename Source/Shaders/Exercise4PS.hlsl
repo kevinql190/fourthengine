@@ -1,7 +1,7 @@
-Texture2D colourTex : register(t0);
-SamplerState colourSampler : register(s0);
+Texture2D colorTex : register(t0);
+SamplerState colorSampler : register(s0);
 
 float4 main(float2 coords : TEXCOORD) : SV_TARGET
 {
-    return colourTex.Sample(colourSampler, coords); // sets the pixel colour from the texture sampled
+    return colorTex.Sample(colorSampler, coords); // sets the pixel color from the texture sampled
 }

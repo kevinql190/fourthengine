@@ -8,14 +8,24 @@ public:
 	Model();
 	~Model();
 
-	bool loadFromFile(const char* filename, const char* basePath);
+	bool loadFromFile(const char* filename, const char* basePath, Material::Type type);
 
 	std::vector<Material*> getMaterials() const { return materials; }
 	std::vector<Mesh*> getMeshes() const { return meshes; }
 
 	const Matrix& getModelMatrix() const { return modelM; }
+	const Matrix getNormalMatrix() const
+	{
+		Matrix normal = modelM;
+		normal.Translation(Vector3::Zero);
+		normal.Invert();
+		normal.Transpose();
+
+		return normal;
+	}
 
 	void setModelMatrix(const Matrix& matrix) { modelM = matrix; }
+
 
 private:
 	std::vector<Mesh*> meshes;

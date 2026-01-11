@@ -50,8 +50,9 @@ void ModuleRingBuffer::preRender()
 	allocatedInFrame[currentFrame] = 0; // Reset allocation for this frame
 }
 
-D3D12_GPU_VIRTUAL_ADDRESS ModuleRingBuffer::allocBuffer(uint32_t size, uint32_t frameIndex, void** cpuWritePtr)
+D3D12_GPU_VIRTUAL_ADDRESS ModuleRingBuffer::allocBuffer(const void* data)
 {
+	size_t size = sizeof(data);
     size = alignUp(size, D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT);
 
     assert(size <= uploadMemorySize && "Allocation larger than ring buffer");
@@ -62,20 +63,22 @@ D3D12_GPU_VIRTUAL_ADDRESS ModuleRingBuffer::allocBuffer(uint32_t size, uint32_t 
         // Try to allocate at the end
         if (head + size <= uploadMemorySize)
         {
-            *cpuWritePtr = uploadData + head;
             uint32_t offset = head;
+            memcpy(uploadData + offset, data, size);
             head += size;
 
-            allocatedInFrame[frameIndex] += size;
+            allocatedInFrame[currentFrame] += size;
+
             return uploadBuffer->GetGPUVirtualAddress() + offset;
         }
         // Try wrapping to 0
         else if (size <= tail)
         {
             head = 0;
-            *cpuWritePtr = uploadData;
-            allocatedInFrame[frameIndex] += size;
+            memcpy(uploadData, data, size);
             head = size;
+
+            allocatedInFrame[currentFrame] += size;
 
             return uploadBuffer->GetGPUVirtualAddress();
         }
@@ -90,11 +93,10 @@ D3D12_GPU_VIRTUAL_ADDRESS ModuleRingBuffer::allocBuffer(uint32_t size, uint32_t 
     {
         if (head + size <= tail)
         {
-            *cpuWritePtr = uploadData + head;
             uint32_t offset = head;
             head += size;
 
-            allocatedInFrame[frameIndex] += size;
+            allocatedInFrame[currentFrame] += size;
             return uploadBuffer->GetGPUVirtualAddress() + offset;
         }
         else

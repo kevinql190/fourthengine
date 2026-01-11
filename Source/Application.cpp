@@ -6,8 +6,9 @@
 //#include "Exercises/Exercise3.h"
 //#include "Exercises/Exercise3Camera.h"
 //#include "Exercises/Exercise4.h"
-#include "Exercises/Exercise4Plus.h"
-#include "Exercises/Exercise5.h"
+//#include "Exercises/Exercise4Plus.h"
+//#include "Exercises/Exercise5.h"
+#include "Exercises/Exercise6.h"
 
 
 Application::Application(int argc, wchar_t** argv, void* hWnd)
@@ -18,13 +19,15 @@ Application::Application(int argc, wchar_t** argv, void* hWnd)
 	modules.push_back(resources = new ModuleResources());
     modules.push_back(shaderDescriptors = new ModuleShaderDescriptors());
     modules.push_back(samplers = new ModuleSamplers());
+	modules.push_back(ringBuffer = new ModuleRingBuffer());
     //modules.push_back(new Exercise1());
     //modules.push_back(new Exercise2());
     //modules.push_back(new Exercise3());
     //modules.push_back(new Exercise3Camera());
 	//modules.push_back(new Exercise4());
 	//modules.push_back(new Exercise4Plus());
-	modules.push_back(new Exercise5());
+	//modules.push_back(new Exercise5());
+    modules.push_back(new Exercise6());
 }
 
 Application::~Application()

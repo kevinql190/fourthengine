@@ -12,6 +12,7 @@ public:
 	ID3D12Device5*					getDevice() const { return device.Get(); }
 	ID3D12GraphicsCommandList4*		getCommandList() const { return commandList.Get(); }
 	ID3D12Resource*					getCurrentBackBuffer() const { return renderTargets[currentIndex].Get(); }
+	UINT64							getCurrentBackBufferIdx() const { return currentIndex; }
 	ID3D12CommandAllocator*			getCommandAllocator() const { return commandAllocators[currentIndex].Get(); }
 	ID3D12CommandQueue*				getCommandQueue() const { return commandQueue.Get(); }
 	D3D12_CPU_DESCRIPTOR_HANDLE     getRenderTargetDescriptor() const;

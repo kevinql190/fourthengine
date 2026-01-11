@@ -18,7 +18,7 @@ Model::~Model()
 	for (auto material : materials) { delete material; }
 	materials.clear();
 }
-bool Model::loadFromFile(const char* filename, const char* basePath)
+bool Model::loadFromFile(const char* filename, const char* basePath, Material::Type type)
 {
 	tinygltf::TinyGLTF gltfContext;
 	tinygltf::Model model;
@@ -43,7 +43,7 @@ bool Model::loadFromFile(const char* filename, const char* basePath)
 		for (const auto& srcMaterial : model.materials)
 		{
 			Material* material = new Material();
-			material->load(model, srcMaterial.pbrMetallicRoughness, basePath);
+			material->load(model, srcMaterial, type, basePath);
 			materials.push_back(material);
 		}
 	}
